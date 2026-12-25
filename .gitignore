@@ -1,0 +1,5 @@
+# Local upload masters, review clips and archived originals
+/media-library/
+# Legacy unused template files
+/database/
+

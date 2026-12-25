@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console &amp; School CMS | Lal Bahadur Shastri Vidyalaya &amp; Junior College</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0b4f9c">
+    <link rel="icon" type="image/png" href="images/branding/lbsv-school-emblem.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+    <script src="js/site-config.js"></script>
+    <style>
+        body { background: #f8fafc; min-height: 100vh; }
+        .login-wrap { padding: 48px 16px 72px; display: flex; justify-content: center; }
+        .login-card { width: 100%; max-width: 470px; background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #0b4f9c; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
+        .login-card-header { background: linear-gradient(135deg, #f8fafc 0%, #eef3f9 100%); color: #0f172a; padding: 32px 24px 26px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .login-icon { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #fff; padding: 5px; border: 2px solid #f0d7a8; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+        .login-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .login-card-header h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 25px; color: #0f172a; }
+        .login-card-header p { margin: 6px 0 0; font-size: 13.2px; color: #475569; }
+        .login-card-body { padding: 28px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 12.8px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .input-wrapper { position: relative; }
+        .input-wrapper i.icon-left { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .form-control { width: 100%; padding: 12px 40px; border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-family: inherit; font-size: 14.2px; color: #0f172a; }
+        .form-control:focus { outline: none; border-color: #0b4f9c; background: #fff; }
+        .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #64748b; cursor: pointer; }
+        .btn-adm-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 8px; border: 0; background: #0b4f9c; color: #fff; font-family: inherit; font-size: 13.8px; font-weight: 700; cursor: pointer; }
+        .btn-adm-primary:hover { background: #083872; }
+        .btn-adm-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 8px; border: 0; background: #e07b16; color: #fff !important; font-family: inherit; font-size: 13.2px; font-weight: 700; cursor: pointer; }
+        .btn-adm-gold:hover { background: #92400e; }
+        .btn-full { width: 100%; padding: 13px; }
+        .login-alert { display: none; background: #fef2f2; border: 1px solid #fca5a5; border-left: 4px solid #991b1b; color: #991b1b; padding: 11px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 16px; gap: 8px; align-items: flex-start; }
+
+        /* Light Professional Admin Shell */
+        .admin-shell { display: none; grid-template-columns: 262px minmax(0, 1fr); min-height: calc(100vh - 42px); background: #f1f5f9; }
+        .adm-sidebar { background: #ffffff; color: #334155; display: flex; flex-direction: column; padding: 20px 14px; border-right: 1px solid #e2e8f0; }
+        .adm-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 14px; }
+        .adm-brand img { width: 40px; height: 40px; border-radius: 50%; background: #f8fafc; padding: 2px; border: 1px solid #cbd5e1; }
+        .adm-brand strong { display: block; font-size: 14.5px; color: #0f172a; }
+        .adm-brand small { display: block; font-size: 10.5px; color: #e07b16; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+        .adm-user-box { padding: 12px; border-radius: 8px; background: #eef3f9; border: 1px solid #cbd9ea; margin-bottom: 14px; }
+        .adm-user-box strong { display: block; color: #0f172a; font-size: 13.5px; }
+        .adm-user-box small { display: block; color: #0b4f9c; font-size: 11.2px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+        .adm-nav-group { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; padding: 10px 10px 4px; }
+        .adm-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+        .adm-nav button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9.5px 12px; border-radius: 7px; border: 0; background: transparent; color: #334155; font-family: inherit; font-size: 13.2px; font-weight: 600; cursor: pointer; text-align: left; }
+        .adm-nav button i { width: 18px; text-align: center; color: #64748b; }
+        .adm-nav button:hover { background: #f1f5f9; color: #0b4f9c; }
+        .adm-nav button:hover i { color: #0b4f9c; }
+        .adm-nav button.active { background: #0b4f9c; color: #fff; font-weight: 700; }
+        .adm-nav button.active i { color: #fbbf24; }
+        .btn-logout { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px; border-radius: 7px; border: 1px solid #fecaca; background: #fef2f2; color: #991b1b; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-logout:hover { background: #991b1b; color: #fff; border-color: #991b1b; }
+
+        .adm-main { padding: 24px clamp(16px, 3vw, 34px) 52px; min-width: 0; }
+        .adm-topbar-mobile { display: none; justify-content: space-between; align-items: center; margin-bottom: 16px; background: #fff; padding: 12px 16px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .adm-panel { display: none; }
+        .adm-panel.active { display: block; }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+        .panel-head h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #0f172a; }
+        .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .kpi-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #0b4f9c; border-radius: 10px; padding: 18px 20px; }
+        .kpi-card.gold { border-top-color: #e07b16; }
+        .kpi-card.green { border-top-color: #166534; }
+        .kpi-card span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; }
+        .kpi-card strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #0f172a; margin: 4px 0 2px; line-height: 1.1; }
+        .kpi-card small { font-size: 12px; color: #475569; }
+        .adm-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+        .adm-card h3 { margin: 0 0 14px; font-size: 15.5px; color: #0f172a; font-weight: 700; }
+        .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .bar-row { display: grid; grid-template-columns: 110px 1fr 34px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+        .bar-track { height: 10px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 4px; }
+        .bar-fill.badge-ok { background: #166534; }
+        .bar-fill.badge-warn { background: #e07b16; }
+        .bar-fill.badge-bad { background: #991b1b; }
+        .bar-fill.badge-info { background: #0b4f9c; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .filter-row input, .filter-row select { padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 13.5px; background: #fff; color: #0f172a; }
+        .filter-row input { flex: 1; min-width: 200px; }
+        .adm-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .adm-table { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 560px; }
+        .adm-table th, .adm-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        .adm-table th { background: #f8fafc; color: #0b4f9c; font-weight: 800; font-size: 11.2px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid #cbd5e1; }
+        .adm-table tr:last-child td { border-bottom: none; }
+        .adm-table small { color: #64748b; font-size: 11.6px; }
+        .empty-cell { text-align: center !important; color: #64748b; padding: 24px !important; font-size: 13.5px; }
+        .adm-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .badge-ok { background: #ecfdf5; color: #166534; }
+        .badge-warn { background: #fef7ec; color: #e07b16; }
+        .badge-bad { background: #fef2f2; color: #991b1b; }
+        .badge-info { background: #eef3f9; color: #0b4f9c; }
+        .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
+        .btn-sm { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-sm:hover { background: #0b4f9c; color: #fff; border-color: #0b4f9c; }
+        .btn-sm.btn-gold { background: #fef7ec; color: #e07b16; border-color: #f0d7a8; }
+        .btn-sm.btn-gold:hover { background: #e07b16; color: #fff; border-color: #e07b16; }
+        .btn-sm.btn-danger { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+        .btn-sm.btn-danger:hover { background: #991b1b; color: #fff; border-color: #991b1b; }
+        .inline-select { padding: 6px 9px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 12.6px; font-weight: 600; background: #fff; color: #0f172a; }
+        .adm-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 11px; }
+        .adm-form-grid input, .adm-form-grid select, .adm-form-full { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 13.6px; background: #f8fafc; color: #0f172a; }
+        .adm-form-full { margin-bottom: 11px; min-height: 74px; resize: vertical; }
+        /* Media Cards Grid for Videos & Gallery */
+        .media-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+        .media-admin-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+        .media-admin-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e2e8f0; display: block; }
+        .media-admin-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .media-admin-body h4 { margin: 2px 0; font-size: 14px; color: #0f172a; line-height: 1.4; }
+        .media-admin-body small { color: #64748b; font-size: 12px; }
+        .media-meta-row { display: flex; justify-content: space-between; gap: 6px; }
+        .drive-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+        .drive-link-card { display: flex; flex-direction: column; gap: 4px; padding: 15px; border: 1px solid #e2e8f0; border-left: 4px solid #0b4f9c; border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 700; font-size: 13px; }
+        .drive-link-card:hover { background: #eef3f9; }
+        .drive-link-card i { color: #e07b16; font-size: 17px; }
+        .drive-link-card small { color: #64748b; font-weight: 500; }
+
+        /* Modal */
+        .adm-modal-backdrop { position: fixed; inset: 0; z-index: 3000; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+        .adm-modal-backdrop.open { display: flex; }
+        .adm-modal { background: #fff; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; border-radius: 12px; border-top: 4px solid #0b4f9c; }
+        .adm-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+        .adm-modal-head h3 { margin: 0; font-size: 16.5px; color: #0f172a; }
+        .adm-modal-close { width: 34px; height: 34px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 20px; cursor: pointer; }
+        .adm-modal-body { padding: 20px; }
+        .detail-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+        .detail-dl div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; }
+        .detail-dl div.full { grid-column: 1 / -1; }
+        .detail-dl dt { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #64748b; }
+        .detail-dl dd { margin: 3px 0 0; font-size: 13.5px; color: #0f172a; font-weight: 600; word-break: break-word; }
+        .detail-photo { margin-bottom: 12px; }
+        .detail-photo a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 6px; background: #eef3f9; color: #0b4f9c; font-weight: 700; font-size: 13px; }
+        .modal-actions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+        .adm-toast { position: fixed; right: 20px; bottom: 20px; z-index: 4000; display: none; max-width: 380px; padding: 13px 18px; border-radius: 8px; color: #fff; font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22); }
+        .adm-toast.show { display: block; }
+        .adm-toast.ok { background: #166534; }
+        .adm-toast.bad { background: #991b1b; }
+        .adm-toast.info { background: #0b4f9c; }
+
+        @media (max-width: 1040px) {
+            .admin-shell { grid-template-columns: 1fr; }
+            .adm-sidebar { display: none; }
+            .adm-sidebar.open { display: flex; }
+            .adm-topbar-mobile { display: flex; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .overview-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) { .kpi-grid, .detail-dl { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <a href="tel:+919423018596"><i class="fa fa-phone" aria-hidden="true"></i> +91 9423018596</a>
+                <a href="mailto:admin@lbsvshivani.com"><i class="fa fa-envelope" aria-hidden="true"></i> admin@lbsvshivani.com</a>
+            </div>
+            <div class="top-bar-badges">
+                <span class="top-id-pill">School Admin Portal</span>
+                <div class="top-links"><a href="index.html"><i class="fa fa-home" aria-hidden="true"></i> Public Website</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGN-IN SCREEN -->
+    <div id="loginScreen" class="login-wrap">
+        <div class="login-card">
+            <div class="login-card-header">
+                <div class="login-icon"><img src="images/branding/lbsv-school-emblem.png" alt="LBSV Emblem"></div>
+                <h2>School Admin Console</h2>
+                <p>Manage admissions, enquiries, YouTube videos, gallery images, notices &amp; school settings.</p>
+            </div>
+            <div class="login-card-body">
+                <div class="login-alert" id="loginAlert" role="alert"><i class="fa fa-exclamation-circle" aria-hidden="true"></i><span id="alertMessage">Invalid email/username or password.</span></div>
+                <div id="backendHealthBadge" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;margin-bottom:16px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:12px;font-weight:700;color:#475569;"><i class="fa fa-circle-notch fa-spin" aria-hidden="true"></i><span>Checking backend connection…</span></div>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminId">Official Email / Username</label>
+                        <div class="input-wrapper"><input type="text" id="adminId" class="form-control" placeholder="Enter email or username" required autocomplete="username"><i class="fa fa-envelope icon-left" aria-hidden="true"></i></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper"><input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password"><i class="fa fa-lock icon-left" aria-hidden="true"></i><button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Show password"><i class="fa fa-eye" aria-hidden="true"></i></button></div>
+                    </div>
+                    <button type="submit" id="btnLogin" class="btn-adm-primary btn-full"><i class="fa fa-sign-in-alt" aria-hidden="true"></i> Sign In to Admin Console</button>
+                </form>
+                <p style="text-align:center;margin:16px 0 0;font-size:13px;"><a href="index.html" style="color:#0b4f9c;font-weight:700;">← Back to School Website</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SHELL -->
+    <div id="adminShell" class="admin-shell">
+        <aside class="adm-sidebar" id="admSidebar">
+            <div class="adm-brand"><img src="images/branding/lbsv-school-emblem.png" alt="LBSV"><div><strong>LBSV Admin</strong><small>School CMS Portal</small></div></div>
+            <div class="adm-user-box"><strong id="sidebarUserName">Administrator</strong><small id="sidebarUserRole">Admin</small></div>
+            <nav class="adm-nav" aria-label="Admin navigation">
+                <span class="adm-nav-group">Overview</span>
+                <button type="button" data-tab="overview" class="active"><i class="fa fa-gauge-high" aria-hidden="true"></i> Dashboard</button>
+                <span class="adm-nav-group">Submissions</span>
+                <button type="button" data-tab="admissions"><i class="fa fa-user-graduate" aria-hidden="true"></i> Admissions</button>
+                <button type="button" data-tab="enquiries"><i class="fa fa-envelope-open-text" aria-hidden="true"></i> Contact Forms</button>
+                <button type="button" data-tab="requests"><i class="fa fa-file-signature" aria-hidden="true"></i> Doc Requests</button>
+                <span class="adm-nav-group">Website Content</span>
+                <button type="button" data-tab="videos"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube Videos</button>
+                <button type="button" data-tab="gallery"><i class="fa fa-images" aria-hidden="true"></i> Gallery Photos</button>
+                <button type="button" data-tab="updates"><i class="fa fa-bolt" aria-hidden="true"></i> Updates Bar</button>
+                <button type="button" data-tab="notices"><i class="fa fa-bullhorn" aria-hidden="true"></i> Notice Board</button>
+                <span class="adm-nav-group">Academics</span>
+                <button type="button" data-tab="library"><i class="fa fa-book-open" aria-hidden="true"></i> E-Library</button>
+                <button type="button" data-tab="results"><i class="fa fa-chart-column" aria-hidden="true"></i> Exam Results</button>
+                <span class="adm-nav-group">System</span>
+                <button type="button" data-tab="users"><i class="fa fa-users-gear" aria-hidden="true"></i> Users &amp; Roles</button>
+                <button type="button" data-tab="settings"><i class="fa fa-sliders" aria-hidden="true"></i> Drive &amp; Settings</button>
+            </nav>
+            <button type="button" class="btn-logout" id="logoutBtn"><i class="fa fa-right-from-bracket" aria-hidden="true"></i> Sign Out</button>
+        </aside>
+
+        <main class="adm-main">
+            <div class="adm-topbar-mobile"><strong>LBSV Admin Console</strong><button type="button" id="admMenuBtn" class="btn-sm"><i class="fa fa-bars" aria-hidden="true"></i> Menu</button></div>
+
+            <!-- 1. OVERVIEW -->
+            <section id="panel-overview" class="adm-panel active">
+                <div class="panel-head"><h2>Dashboard Overview</h2><div class="head-actions"><button type="button" class="btn-adm-primary" onclick="LBSVAdmin.switchTab('videos')"><i class="fab fa-youtube" aria-hidden="true"></i> + Add Video</button><button type="button" class="btn-adm-gold" onclick="LBSVAdmin.switchTab('gallery')"><i class="fa fa-image" aria-hidden="true"></i> + Upload Photo</button><button type="button" class="btn-sm" onclick="LBSVAdmin.switchTab('overview')"><i class="fa fa-rotate" aria-hidden="true"></i> Refresh</button></div></div>
+                <div class="kpi-grid" id="kpiGrid"></div>
+                <div class="overview-grid">
+                    <div class="adm-card"><h3>Admission Status Breakdown</h3><div id="statusBreakdown"></div></div>
+                    <div class="adm-card"><h3>Recent System Activity</h3><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditBody"></tbody></table></div></div>
+                    <div class="adm-card"><h3>Recent Admissions</h3><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Ref</th><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody id="recentAdmBody"></tbody></table></div></div>
+                    <div class="adm-card"><h3>Recent Contact Enquiries</h3><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Ref</th><th>Name</th><th>Subject</th><th>Status</th></tr></thead><tbody id="recentEnqBody"></tbody></table></div></div>
+                </div>
+            </section>
+
+            <!-- 2. ADMISSIONS -->
+            <section id="panel-admissions" class="adm-panel">
+                <div class="panel-head"><h2>Admission Applications</h2><div class="head-actions"><button type="button" class="btn-sm" onclick="LBSVAdmin.exportAdmissions()"><i class="fa fa-file-csv" aria-hidden="true"></i> Export CSV</button><button type="button" class="btn-sm" onclick="LBSVAdmin.switchTab('admissions')"><i class="fa fa-rotate" aria-hidden="true"></i> Refresh</button></div></div>
+                <div class="adm-card">
+                    <div class="filter-row"><input type="search" id="admSearch" placeholder="Search student, parent, phone, class or ref…"><select id="admStatusFilter"><option value="">All Statuses</option><option>New</option><option>Under Review</option><option>Verified</option><option>Approved</option><option>Rejected</option></select></div>
+                    <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Reference</th><th>Student / Parent</th><th>Class / Stream</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admissionsBody"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 3. ENQUIRIES -->
+            <section id="panel-enquiries" class="adm-panel">
+                <div class="panel-head"><h2>Contact &amp; Grievance Forms</h2><div class="head-actions"><button type="button" class="btn-sm" onclick="LBSVAdmin.exportEnquiries()"><i class="fa fa-file-csv" aria-hidden="true"></i> Export CSV</button><button type="button" class="btn-sm" onclick="LBSVAdmin.switchTab('enquiries')"><i class="fa fa-rotate" aria-hidden="true"></i> Refresh</button></div></div>
+                <div class="adm-card">
+                    <div class="filter-row"><input type="search" id="enqSearch" placeholder="Search name, phone, subject or message…"><select id="enqStatusFilter"><option value="">All Statuses</option><option>New</option><option>In Progress</option><option>Resolved</option></select></div>
+                    <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Reference</th><th>Sender / Phone</th><th>Subject / Dept</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiriesBody"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- 4. YOUTUBE VIDEOS CMS -->
+            <section id="panel-videos" class="adm-panel">
+                <div class="panel-head"><h2>YouTube Videos Manager</h2></div>
+                <div class="adm-card">
+                    <h3>Add or Edit Website YouTube Video</h3>
+                    <form id="videoForm">
+                        <input type="hidden" id="vidId">
+                        <div class="adm-form-grid">
+                            <input type="text" id="vidUrl" placeholder="Paste YouTube URL or 11-char ID" required>
+                            <input type="text" id="vidTitle" placeholder="Video Title" required>
+                            <select id="vidCategory"><option>Campus</option><option>Culture</option><option>Academics</option><option>Sports</option><option>Events</option></select>
+                            <select id="vidPublished"><option value="YES">Published: YES (Live)</option><option value="NO">Published: NO (Hidden)</option></select>
+                        </div>
+                        <img id="vidThumbPreview" alt="Video thumbnail preview" style="display:none;width:220px;border-radius:6px;margin-bottom:10px;border:1px solid #e2dfd7;">
+                        <button type="submit" class="btn-adm-primary"><i class="fab fa-youtube" aria-hidden="true"></i> Save YouTube Video</button>
+                    </form>
+                </div>
+                <div class="adm-card"><h3>Published &amp; Saved Videos</h3><div class="media-admin-grid" id="videosGrid"></div></div>
+            </section>
+
+            <!-- 5. GALLERY PHOTOS CMS -->
+            <section id="panel-gallery" class="adm-panel">
+                <div class="panel-head"><h2>Gallery Images Manager</h2></div>
+                <div class="adm-card">
+                    <h3>Upload New Photo to Google Drive OR Add by Image URL</h3>
+                    <form id="galleryForm">
+                        <input type="hidden" id="galId">
+                        <div class="adm-form-grid">
+                            <input type="text" id="galTitle" placeholder="Photo Title (required)" required>
+                            <select id="galCategory"><option value="campus">Campus Life</option><option value="achievements">Results &amp; Achievements</option><option value="culture">Cultural Procession</option></select>
+                            <select id="galPublished"><option value="YES">Published: YES (Live)</option><option value="NO">Published: NO (Draft)</option></select>
+                        </div>
+                        <input type="text" id="galCaption" class="adm-form-full" style="min-height:auto;" placeholder="Short caption describing the photo">
+                        <div class="adm-form-grid">
+                            <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Upload Image (Max 4 MB — saved in Drive)</label><input type="file" id="galFile" accept="image/jpeg,image/png,image/webp"></div>
+                            <div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">OR Paste Direct Image URL</label><input type="url" id="galUrl" placeholder="https://…"></div>
+                        </div>
+                        <button type="submit" class="btn-adm-primary"><i class="fa fa-upload" aria-hidden="true"></i> Save Image</button>
+                    </form>
+                </div>
+                <div class="adm-card"><h3>Website Gallery Photos</h3><div class="media-admin-grid" id="galleryAdminGrid"></div></div>
+            </section>
+
+            <!-- 6. UPDATES BAR -->
+            <section id="panel-updates" class="adm-panel">
+                <div class="panel-head"><h2>Top Updates Bar</h2></div>
+                <div class="adm-card">
+                    <h3>Add or Edit Update</h3>
+                    <form id="updateForm">
+                        <input type="hidden" id="updId">
+                        <textarea id="updText" class="adm-form-full" placeholder="Write announcement text…" required></textarea>
+                        <div class="adm-form-grid"><select id="updPriority"><option>Normal</option><option>High</option></select><select id="updPublished"><option value="YES">Published: YES</option><option value="NO">Published: NO</option></select><button type="submit" class="btn-adm-primary"><i class="fa fa-save" aria-hidden="true"></i> Save Update</button></div>
+                    </form>
+                </div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>ID</th><th>Announcement</th><th>Priority</th><th>Published</th><th>Actions</th></tr></thead><tbody id="updatesBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 7. NOTICE BOARD -->
+            <section id="panel-notices" class="adm-panel">
+                <div class="panel-head"><h2>Notice Board &amp; Circulars</h2></div>
+                <div class="adm-card">
+                    <h3>Add or Edit Notice</h3>
+                    <form id="noticeForm">
+                        <input type="hidden" id="ntcId">
+                        <div class="adm-form-grid"><input type="date" id="ntcDate" required><select id="ntcCategory"><option>Admissions</option><option>Exams</option><option>Results</option><option>Scholarship</option><option>Hostel</option><option>Event</option><option>General</option></select><select id="ntcPublished"><option value="YES">Published: YES</option><option value="NO">Published: NO</option></select></div>
+                        <textarea id="ntcText" class="adm-form-full" placeholder="Notice content…" required></textarea>
+                        <button type="submit" class="btn-adm-primary"><i class="fa fa-save" aria-hidden="true"></i> Save Notice</button>
+                    </form>
+                </div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>ID / Date</th><th>Category</th><th>Notice Text</th><th>Published</th><th>Actions</th></tr></thead><tbody id="noticesBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 8. E-LIBRARY -->
+            <section id="panel-library" class="adm-panel">
+                <div class="panel-head"><h2>E-Library Study Materials</h2></div>
+                <div class="adm-card">
+                    <h3>Add Textbook / Notes / PYQ Link</h3>
+                    <form id="libraryForm">
+                        <div class="adm-form-grid">
+                            <select id="libInst"><option>Lal Bahadur Shastri Vidyalaya</option><option>Higher Secondary Arts</option><option>Higher Secondary Commerce</option></select>
+                            <input type="text" id="libClass" placeholder="Class (e.g., 10th Standard, 12th Commerce)" required>
+                            <input type="text" id="libSubject" placeholder="Subject (e.g., Economics)" required>
+                            <select id="libCategory"><option>Textbook</option><option>Notes</option><option>PYQ</option></select>
+                            <input type="text" id="libTitle" placeholder="Chapter / Material Title" required>
+                            <input type="url" id="libLink" placeholder="PDF / Google Drive Link" required>
+                        </div>
+                        <button type="submit" class="btn-adm-primary"><i class="fa fa-plus" aria-hidden="true"></i> Add to E-Library</button>
+                    </form>
+                </div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Title / Subject</th><th>Class</th><th>Published</th><th>Actions</th></tr></thead><tbody id="libraryBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 9. EXAM RESULTS -->
+            <section id="panel-results" class="adm-panel">
+                <div class="panel-head"><h2>Internal Exam Results</h2></div>
+                <div class="adm-card">
+                    <h3>Publish Student Result</h3>
+                    <form id="resultAdminForm">
+                        <div class="adm-form-grid">
+                            <select id="resInst"><option>Lal Bahadur Shastri Vidyalaya</option><option>Higher Secondary Arts</option><option>Higher Secondary Commerce</option></select>
+                            <input type="text" id="resCourse" placeholder="Course (e.g., 10th Standard)" required>
+                            <select id="resTerm"><option>First_Term</option><option>Second_Term</option><option>Preliminary</option><option>Annual</option></select>
+                            <input type="text" id="resSeat" placeholder="Seat / Roll No." required>
+                            <input type="text" id="resMother" placeholder="Mother's First Name" required>
+                            <input type="text" id="resName" placeholder="Student Full Name" required>
+                            <input type="text" id="resTotal" placeholder="Total Marks (e.g., 465/600)">
+                            <input type="text" id="resPct" placeholder="Percentage (e.g., 77.5)">
+                            <input type="text" id="resGrade" placeholder="Grade (e.g., Distinction)">
+                        </div>
+                        <button type="submit" class="btn-adm-primary"><i class="fa fa-save" aria-hidden="true"></i> Publish Result</button>
+                    </form>
+                </div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Seat No.</th><th>Student</th><th>Course &amp; Term</th><th>Score</th><th>Published</th></tr></thead><tbody id="resultsBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 10. DOC REQUESTS -->
+            <section id="panel-requests" class="adm-panel">
+                <div class="panel-head"><h2>Manual Document Requests</h2></div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Ref</th><th>Student / GR</th><th>Document</th><th>Mobile</th><th>Status</th></tr></thead><tbody id="requestsBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 11. USERS -->
+            <section id="panel-users" class="adm-panel">
+                <div class="panel-head"><h2>Google Sheet Users &amp; Roles</h2></div>
+                <div class="adm-card">
+                    <h3>Add or Update Account</h3>
+                    <form id="userForm">
+                        <div class="adm-form-grid"><input type="text" id="usrName" placeholder="Display Name" required><input type="email" id="usrEmail" placeholder="Email" required><select id="usrRole"><option>Editor</option><option>Staff</option><option>Admin</option></select><select id="usrActive"><option value="YES">Active: YES</option><option value="NO">Active: NO</option></select><input type="password" id="usrPass" placeholder="Password (min 8 chars)"><button type="submit" class="btn-adm-primary">Save User</button></div>
+                    </form>
+                </div>
+                <div class="adm-card"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Last Login</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
+            </section>
+
+            <!-- 12. DRIVE & SETTINGS -->
+            <section id="panel-settings" class="adm-panel">
+                <div class="panel-head"><h2>Google Drive Folders &amp; Website Settings</h2></div>
+                <div class="adm-card"><h3>Google Drive Folders &amp; Master Sheet</h3><div id="driveLinksBox"></div></div>
+                <div class="adm-card">
+                    <h3>Website School &amp; Notification Settings</h3>
+                    <form id="settingsForm">
+                        <div class="adm-form-grid">
+                            <input type="text" id="set_academic_session" placeholder="Academic Session (e.g. 2026–2027)">
+                            <select id="set_admissions_open"><option value="YES">Admissions Open: YES</option><option value="NO">Admissions Open: NO</option></select>
+                            <input type="text" id="set_office_phone" placeholder="Office Phone">
+                            <input type="email" id="set_office_email" placeholder="Public Office Email">
+                        </div>
+                        <input type="text" id="set_notification_email" class="adm-form-full" style="min-height:auto;" placeholder="Notification Alert Email(s) receiving Admission/Contact PDFs (comma-separated allowed)">
+                        <input type="text" id="set_office_hours" class="adm-form-full" style="min-height:auto;" placeholder="Office Hours">
+                        <div class="head-actions">
+                            <button type="submit" class="btn-adm-primary"><i class="fa fa-save" aria-hidden="true"></i> Save Settings</button>
+                            <button type="button" id="btnTestEmailPdf" class="btn-adm-gold"><i class="fa fa-paper-plane" aria-hidden="true"></i> Send Test Email &amp; PDF</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="adm-card">
+                    <h3>Change Your Password</h3>
+                    <form id="pwForm" style="max-width:440px;">
+                        <div class="form-group"><label for="curPw">Current Password</label><input type="password" id="curPw" class="adm-form-full" style="min-height:auto;" required></div>
+                        <div class="form-group"><label for="newPw">New Password (min 8 chars)</label><input type="password" id="newPw" class="adm-form-full" style="min-height:auto;" minlength="8" required></div>
+                        <button type="submit" class="btn-adm-primary"><i class="fa fa-key" aria-hidden="true"></i> Update Password</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="adm-modal-backdrop" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admModalTitle">
+        <div class="adm-modal"><div class="adm-modal-head"><h3 id="admModalTitle">Details</h3><button type="button" class="adm-modal-close" onclick="LBSVAdmin.closeModal()" aria-label="Close">&times;</button></div><div class="adm-modal-body" id="admModalBody"></div></div>
+    </div>
+    <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
+    <script src="js/admin-panel.js"></script>
+</body>
+</html>

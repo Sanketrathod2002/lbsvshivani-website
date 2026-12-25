@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://lbsvshivani.com/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/branding/school-masthead-marathi.jpg</image:loc>
+      <image:title>Lal Bahadur Shastri Vidyalaya and Junior College Shivani Rasulapur Official Banner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/school-courtyard-classrooms.jpg</image:loc>
+      <image:title>Lal Bahadur Shastri Vidyalaya Courtyard and Classrooms Shivani Rasulapur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/school-entrance-corridor-1971.jpg</image:loc>
+      <image:title>LBSV Shivani Rasulapur Entrance Corridor Established 1971</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/school-main-gate-smruti-dwar.jpg</image:loc>
+      <image:title>Late Sanjaybhau Jawanjal Smruti Dwar Main Gate LBSV Shivani</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/dr-panjabrao-deshmukh-statue-mcvc.jpg</image:loc>
+      <image:title>Dr. Panjabrao Deshmukh Statue in Front of MCVC Building LBSV Shivani Rasulapur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/lal-bahadur-shastri-statue.jpg</image:loc>
+      <image:title>Bronze Statue of Lal Bahadur Shastri at LBSV Campus</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/campus/campus-garden-bougainvillea.jpg</image:loc>
+      <image:title>Green Campus Garden and Bougainvillea at LBSV Shivani Rasulapur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/results/class-12-results-2026.png</image:loc>
+      <image:title>Class 12 HSC Board Results 2026 Arts and Commerce Toppers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/results/class-10-results-2026.png</image:loc>
+      <image:title>Class 10 SSC Board Results 2026 LBSV Shivani Rasulapur</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/about.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/academics.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/admissions.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/facilities.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lbsvshivani.com/images/school-life/hostel-bulding.png</image:loc>
+      <image:title>Samaj Kalyan Hostel Building Shivani Rasulapur</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/faculty.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/gallery.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/student-portal.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/contact.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/policies.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/privacy-policy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://lbsvshivani.com/terms-of-use.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+  </url>
+</urlset>

@@ -1,0 +1,17 @@
+{
+  "name": "Lal Bahadur Shastri Vidyalaya & Junior College, Shivani Rasulapur",
+  "short_name": "LBSV Shivani",
+  "description": "Official educational portal of Lal Bahadur Shastri Vidyalaya & Junior College, Shivani Rasulapur, Amravati — managed by Lok Shikshan Sanstha, Amravati.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0b4f9c",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "images/branding/lbsv-school-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

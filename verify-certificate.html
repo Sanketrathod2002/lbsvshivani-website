@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Certificate Verification | Lal Bahadur Shastri Vidyalaya &amp; Junior College, Shivani Rasulapur</title>
+    <meta name="description" content="Verify official digital certificates issued by Lal Bahadur Shastri Vidyalaya & Junior College, Shivani Rasulapur (Lok Shikshan Sanstha, Amravati) using a student PEN.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0b4f9c">
+    <link rel="icon" type="image/png" href="images/branding/lbsv-school-emblem.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+    <script src="js/site-config.js"></script>
+    <style>
+        .verify-container { width: 100%; max-width: 640px; margin: 0 auto 64px; padding: 0 16px; }
+        .search-card { background: #fff; padding: 32px; border-radius: 20px; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.07); margin-bottom: 26px; text-align: center; border: 1px solid #e2e8f0; border-top: 5px solid #e07b16; }
+        .search-card h2 { color: #0f172a; margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+        .search-card p { color: #4b5563; font-size: 14px; margin: 0 0 20px; }
+        .search-input-group { display: flex; gap: 10px; }
+        .search-input-group input { flex: 1; padding: 14px 16px; border: 1.5px solid #c9c4b8; border-radius: 10px; font-family: inherit; font-size: 15px; }
+        .search-input-group input:focus { outline: none; border-color: #0b4f9c; box-shadow: 0 0 0 4px rgba(11, 79, 156, 0.12); }
+        .search-input-group button { padding: 14px 24px; background: #0b4f9c; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+        .search-input-group button:hover { opacity: 0.94; }
+        #loading-state { text-align: center; padding: 36px; display: none; }
+        #loading-state i { font-size: 42px; color: #0b4f9c; margin-bottom: 12px; }
+        .result-card { background: #fff; padding: 34px 28px; border-radius: 20px; box-shadow: 0 16px 42px rgba(15, 23, 42, 0.1); border: 1px solid #e2e8f0; border-top: 6px solid #166534; }
+        .result-card.error-card { border-top-color: #dc2626; }
+        .header-icon { font-size: 52px; margin-bottom: 8px; text-align: center; }
+        .success-icon { color: #166534; }
+        .error-icon { color: #dc2626; }
+        .result-card h3 { text-align: center; margin: 0 0 6px; font-size: 24px; color: #0f172a; }
+        .status-text { text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 24px; text-transform: uppercase; }
+        .status-success { color: #166534; }
+        .status-error { color: #dc2626; }
+        .detail-row { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid #edf2f7; font-size: 14.5px; }
+        .detail-row:last-of-type { border-bottom: none; }
+        .detail-row .label { color: #6b7280; font-weight: 600; }
+        .detail-row .value { color: #0f172a; font-weight: 700; text-align: right; }
+        .footer-note { text-align: center; margin-top: 22px; font-size: 12.5px; color: #6b7280; padding-top: 16px; border-top: 1px dashed #c9c4b8; }
+        @media (max-width: 560px) { .search-input-group { flex-direction: column; } .detail-row { flex-direction: column; gap: 2px; } .detail-row .value { text-align: left; } }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <a href="tel:+919423018596"><i class="fa fa-phone" aria-hidden="true"></i> +91 9423018596</a>
+                <a href="mailto:admin@lbsvshivani.com"><i class="fa fa-envelope" aria-hidden="true"></i> admin@lbsvshivani.com</a>
+            </div>
+            <div class="top-bar-badges">
+                <span class="top-id-pill"><i class="fa fa-id-badge" aria-hidden="true"></i> UDISE: 27071206402</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container nav-container">
+            <a class="nav-brand" href="index.html">
+                <img src="images/branding/lbsv-school-emblem.png" alt="LBSV Emblem" width="46" height="46">
+                <span>LBSV <small>Shivani Rasulapur</small></span>
+            </a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+                <i class="fa fa-bars" aria-hidden="true"></i> Menu
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="facilities.html">Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="policies.html">Policies</a></li>
+                <li><a href="student-portal.html" class="highlight-link">Student Portal</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <header class="page-header">
+            <div class="container">
+                <h1>Official Document Verification</h1>
+                <p class="page-lead">Verify authenticity of certificates issued by Lal Bahadur Shastri Vidyalaya &amp; Junior College, Shivani Rasulapur (Lok Shikshan Sanstha, Amravati).</p>
+                <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Verify Certificate</div>
+            </div>
+        </header>
+
+        <div class="verify-container">
+            <div class="search-card">
+                <h2>Enter Student PEN Number</h2>
+                <p>Enter the 11-digit Permanent Education Number (PEN) printed on the issued certificate.</p>
+                <form class="search-input-group" id="verifyForm">
+                    <label for="manualPenInput" class="skip-link">Student PEN Number</label>
+                    <input type="text" id="manualPenInput" placeholder="Enter 11-digit PEN…" required>
+                    <button type="submit"><i class="fa fa-search" aria-hidden="true"></i> Verify</button>
+                </form>
+            </div>
+
+            <div id="loading-state" role="status" aria-live="polite">
+                <i class="fa fa-hourglass-half" aria-hidden="true"></i>
+                <h3>Connecting to School Records…</h3>
+                <p style="color:#6b7280;font-size:14px;">Verifying credentials, please wait.</p>
+            </div>
+
+            <div id="result-state" role="status" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer class="footer modern-footer">
+        <div class="container footer-layout">
+            <div>
+                <div class="footer-brand-wrap">
+                    <img src="images/branding/lbsv-school-emblem.png" alt="LBSV Emblem" width="52" height="52" loading="lazy">
+                    <a class="footer-brand" href="index.html">Lal Bahadur Shastri<br>Vidyalaya &amp; Junior College</a>
+                </div>
+                <p>Managed by <strong>Lok Shikshan Sanstha, Amravati</strong>.</p>
+                <div class="footer-ids"><span>UDISE: 27071206402</span><span>SSC: 02.03.007</span><span>HSC: 02.03.002</span></div>
+            </div>
+            <div><h3>Explore</h3><a href="about.html">About Our School</a><a href="academics.html">Academic Programs</a><a href="faculty.html">Faculty Directory</a></div>
+            <div><h3>Student Services</h3><a href="admissions.html">Admissions 2026–27</a><a href="student-portal.html">Student Portal</a><a href="verify-certificate.html">Verify Certificate</a></div>
+            <div><h3>Governance &amp; Policy</h3><a href="policies.html">Mandatory Disclosure</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms &amp; Acceptable Use</a></div>
+            <div><h3>Contact School</h3><a href="mailto:admin@lbsvshivani.com"><i class="fa fa-envelope" aria-hidden="true"></i> admin@lbsvshivani.com</a><a href="tel:+919423018596"><i class="fa fa-phone" aria-hidden="true"></i> +91 9423018596</a></div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Lal Bahadur Shastri Vidyalaya &amp; Junior College, Shivani Rasulapur.</span>
+            <div class="footer-bottom-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="contact.html">Contact →</a></div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const pen = params.get('verify');
+            if (pen) {
+                document.getElementById('manualPenInput').value = pen;
+                performVerification(pen);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            document.getElementById('verifyForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = document.getElementById('manualPenInput').value.trim();
+                if (val) performVerification(val);
+            });
+        });
+
+        function performVerification(pen) {
+            const loading = document.getElementById('loading-state');
+            const out = document.getElementById('result-state');
+            out.style.display = 'none';
+
+            if (!window.LBSV_API_URL) {
+                out.innerHTML = `<div class="result-card error-card">
+                    <div class="header-icon error-icon"><i class="fa fa-circle-info" aria-hidden="true"></i></div>
+                    <h3>Manual Verification Required</h3>
+                    <div class="status-text status-error">Online API Not Yet Connected</div>
+                    <p style="text-align:center;color:#4b5563;font-size:14.5px;margin:0;">To verify certificate authenticity for PEN <strong>${esc(pen)}</strong>, please contact the Principal’s Office directly with a scanned copy of the document.</p>
+                    <div class="footer-note">Lal Bahadur Shastri Vidyalaya &amp; Junior College · <a href="mailto:admin@lbsvshivani.com">admin@lbsvshivani.com</a> · <a href="tel:+919423018596">+91 9423018596</a></div>
+                </div>`;
+                out.style.display = 'block';
+                return;
+            }
+
+            loading.style.display = 'block';
+            fetch(`${window.LBSV_API_URL}?action=api_verify&pen=${encodeURIComponent(pen)}`)
+                .then(r => r.json())
+                .then(result => {
+                    loading.style.display = 'none';
+                    if (result.status === 'success' && result.data) {
+                        const d = result.data;
+                        out.innerHTML = `<div class="result-card">
+                            <div class="header-icon success-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></div>
+                            <h3>Verified Authentic</h3>
+                            <div class="status-text status-success">Official School Record Found</div>
+                            <div class="detail-row"><span class="label">Institution</span><span class="value">${esc(d.institutionName)}</span></div>
+                            <div class="detail-row"><span class="label">Student Name</span><span class="value">${esc(String(d.name || '').toUpperCase())}</span></div>
+                            <div class="detail-row"><span class="label">Class &amp; Course</span><span class="value">${esc(d.className)}</span></div>
+                            <div class="detail-row"><span class="label">Date of Birth</span><span class="value">${esc(d.dob)}</span></div>
+                            <div class="detail-row"><span class="label">General Register No.</span><span class="value">${esc(d.grNo)}</span></div>
+                            <div class="detail-row"><span class="label">Academic Session</span><span class="value">${esc(d.session)}</span></div>
+                            <div class="footer-note">Verified by Lal Bahadur Shastri Vidyalaya &amp; Junior College (Lok Shikshan Sanstha, Amravati).</div>
+                        </div>`;
+                    } else {
+                        out.innerHTML = `<div class="result-card error-card">
+                            <div class="header-icon error-icon"><i class="fa fa-times-circle" aria-hidden="true"></i></div>
+                            <h3>Verification Failed</h3>
+                            <div class="status-text status-error">No Matching Record Found</div>
+                            <p style="text-align:center;color:#4b5563;font-size:14.5px;margin:0;">We could not find an official record matching this PEN number. Please verify the number or contact the school office.</p>
+                            <div class="footer-note">Contact Administration: <a href="mailto:admin@lbsvshivani.com">admin@lbsvshivani.com</a> · <a href="tel:+919423018596">+91 9423018596</a></div>
+                        </div>`;
+                    }
+                    out.style.display = 'block';
+                })
+                .catch(() => {
+                    loading.style.display = 'none';
+                    out.innerHTML = `<div class="result-card error-card"><div class="header-icon error-icon"><i class="fa fa-wifi" aria-hidden="true"></i></div><h3>Network Error</h3><p style="text-align:center;color:#4b5563;">Could not connect to the verification service. Please try again later.</p></div>`;
+                    out.style.display = 'block';
+                });
+        }
+    </script>
+</body>
+</html>
